@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Using the web app | PassageTrace</title>
+<meta name="description" content="How to check a manuscript with the PassageTrace web app on Hugging Face.">
+<meta property="og:title" content="Using the web app | PassageTrace">
+<meta property="og:description" content="How to check a manuscript with the PassageTrace web app on Hugging Face.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2314213d'/%3E%3Cpath d='M6 10h20M6 16h12' stroke='%23fff' stroke-width='3'/%3E%3Cpath d='M6 23h20' stroke='%23e2606c' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="top"><nav class="wrap nav" aria-label="Main"><a class="name" href="index.html">PassageTrace</a><a href="index.html">Overview</a><a href="app.html" aria-current=page>Web app</a><a href="api.html">Install and API</a><a href="how.html">How it works</a><a href="https://github.com/AngshulMajumdar/PassageTrace">GitHub</a></nav>
+<header class="wrap head"><h1>Check a paper in your browser</h1><p class="lead">The web app is free and needs no installation. A standard check takes about ten minutes.</p><div class="go"><a href="https://huggingface.co/spaces/Angshul/passagetrace">Open the web app</a></div></header></div>
+<main class="wrap">
+<h2>Run a check</h2>
+<ol><li><strong>Sign in to Hugging Face.</strong> A <a href="https://huggingface.co/join">free account</a> is enough. Without one you still get the report, but the matches have no labels.</li>
+<li><strong>Add the manuscript.</strong> Upload a PDF, DOCX, TEX, TXT or MD file, or paste an arXiv number or a link to a PDF. Save an old Word .doc file as PDF or DOCX first.</li>
+<li><strong>Leave out your own copies.</strong> If the paper or its preprint is already online, enter its title, DOI or arXiv number under “Leave out these papers”.</li>
+<li><strong>Press “Check manuscript”.</strong> You can work in other tabs while it searches. Keep the page open, and come back to it at the end: the labels are added when the tab is in view.</li></ol>
+<figure><img src="images/web-app.webp" width="1600" height="1216" alt="The web app: a box to upload a manuscript, a box to paste a link, the search depth, papers to leave out, and the Check manuscript button."><figcaption>The start page of the web app</figcaption></figure>
+<h2>Choose a depth</h2>
+<div class="table"><table><thead><tr><th>Depth</th><th>What it does</th><th>Time limit</th></tr></thead><tbody><tr><td>Quick</td><td>Searches every passage for copied text</td><td>10 minutes</td></tr><tr><td>Standard</td><td>Also searches the live web and looks for reworded text, then follows up on what it finds</td><td>20 minutes</td></tr><tr><td>Deep</td><td>Keeps following up for longer</td><td>45 minutes</td></tr></tbody></table></div>
+<h2>Options</h2>
+<h3>Search the live web</h3><p>Sends single sentences to two web search services, Exa and Parallel. Turn it off for a confidential manuscript. Short phrases still go to the scholarly search services; the file itself never does.</p>
+<h3>Compare with papers you have</h3><p>ResearchGate, Academia.edu and some publishers do not allow programs to open their pages. Download those papers yourself and add them here, up to 20.</p>
+<h3>Use your own OpenAlex key</h3><p>Everyone shares the app’s daily OpenAlex allowance. With your own <a href="https://openalex.org/settings/api">free key</a> your check does not depend on it. The key is used for that check only and is not stored.</p>
+<h2>If something goes wrong</h2>
+<div class="table"><table><thead><tr><th>You see</th><th>What to do</th></tr></thead><tbody><tr><td>The judge could not run</td><td>Your search is kept. Sign in, stay on the page, and press “Label the matches”.</td></tr><tr><td>You have exceeded your ZeroGPU runs limit</td><td>Hugging Face did not recognise you as signed in, or your daily GPU time is used up. Sign in and press “Label the matches”, or try again tomorrow.</td></tr><tr><td>Some search requests got no answer</td><td>A search service was busy. The report names it. Run the check again later if that service matters for your field.</td></tr><tr><td>No readable prose found</td><td>The PDF is probably a scan. Run text recognition on it first.</td></tr></tbody></table></div>
+<h2>Read the report</h2>
+<p>Start with the matches marked for attention and read both sides. <a href="how.html#labels">What each label means</a> is explained separately, and there is a <a href="sample-report.html">sample report</a> to look at. Download the report before you close the page, because nothing is kept for you.</p>
+</main>
+<footer><div class="wrap"><p>PassageTrace is by Angshul Majumdar. The code is open under <a href="https://github.com/AngshulMajumdar/PassageTrace/blob/main/LICENSE">AGPL-3.0</a>.</p><p><a href="https://huggingface.co/spaces/Angshul/passagetrace">Web app</a> &nbsp; <a href="https://github.com/AngshulMajumdar/PassageTrace">Code</a> &nbsp; <a href="https://github.com/AngshulMajumdar/PassageTrace/issues">Report a problem</a> &nbsp; <a href="https://github.com/AngshulMajumdar/FGAO">FGAO, which steers the search</a></p></div></footer>
+<script src="site.js"></script>
+</body>
+</html>

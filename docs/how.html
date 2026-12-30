@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How it works | PassageTrace</title>
+<meta name="description" content="How PassageTrace searches, matches and labels text, where it looks, how it was tested, and what it cannot do.">
+<meta property="og:title" content="How it works | PassageTrace">
+<meta property="og:description" content="How PassageTrace searches, matches and labels text, where it looks, how it was tested, and what it cannot do.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2314213d'/%3E%3Cpath d='M6 10h20M6 16h12' stroke='%23fff' stroke-width='3'/%3E%3Cpath d='M6 23h20' stroke='%23e2606c' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="top"><nav class="wrap nav" aria-label="Main"><a class="name" href="index.html">PassageTrace</a><a href="index.html">Overview</a><a href="app.html">Web app</a><a href="api.html">Install and API</a><a href="how.html" aria-current=page>How it works</a><a href="https://github.com/AngshulMajumdar/PassageTrace">GitHub</a></nav>
+<header class="wrap head"><h1>How it works</h1><p class="lead">There is no stored collection of papers. When you submit a manuscript, an agent goes out and looks.</p><ul class="toc"><li><a href="#steps">The steps</a></li><li><a href="#labels">The labels</a></li><li><a href="#sources">Where it looks</a></li><li><a href="#tests">Test results</a></li><li><a href="#limits">Limits</a></li></ul></header></div>
+<main class="wrap">
+<h2 id="steps">From manuscript to report</h2>
+<ol><li><strong>Read.</strong> The reference list is set aside and the text is cut into passages of about 45 words.</li>
+<li><strong>Sweep.</strong> Exact phrases from every passage are searched in full-text indexes. Unless you chose Quick, a sentence from each is also searched on the live web.</li>
+<li><strong>Dig.</strong> <a href="https://github.com/AngshulMajumdar/FGAO">FGAO</a> decides where to look next. It treats each block of passages as a goal, measures how much of its text is already traced to a source, and picks the search with the best expected gain for its cost.</li>
+<li><strong>Compare.</strong> Every paper found is compared with the whole manuscript. A match needs at least 12 words, nearly all in the same order. Reworded passages are found by meaning, shown separately, and never counted in the percentage.</li>
+<li><strong>Label.</strong> The language model answers one question about each match: could many authors have written this, or is it specific to one paper? It is asked twice with the answers swapped, and the two scores are averaged.</li></ol>
+<p>Fixed rules, not the model, decide whether two papers share an author and whether the source is cited near the passage.</p>
+<h2 id="labels">What the labels mean</h2>
+<div class="table"><table><thead><tr><th>Label</th><th>Meaning</th><th>Needs attention</th></tr></thead><tbody><tr><td><span class="red">Copied without credit</span></td><td>Wording specific to another paper that is not cited nearby</td><td>Yes</td></tr><tr><td><span class="red">Source cited, but copied word for word</span></td><td>The source is cited, but quotation marks or rewording may be needed</td><td>Yes</td></tr><tr><td><span class="red">Reworded without credit</span></td><td>The same statements in other words, with no citation nearby</td><td>Yes, but not counted in the percentage</td></tr><tr><td><span class="red">Same numbers as another paper</span></td><td>A table or list of results that appears in another paper</td><td>Yes</td></tr><tr><td><span class="red">Unclear, please read</span></td><td>The model could not decide</td><td>Yes</td></tr><tr><td><span class="ochre">Same author’s earlier wording</span></td><td>Text or numbers from the authors’ own earlier papers</td><td>Shown as its own figure</td></tr><tr><td><span class="slate">Standard wording</span></td><td>Phrasing many authors use</td><td>No</td></tr><tr><td><span class="slate">Same topic only</span></td><td>Similar subject, different statements</td><td>No</td></tr></tbody></table></div>
+<h2 id="sources">Where it looks</h2>
+<div class="table"><table><thead><tr><th>Service</th><th>What it covers</th></tr></thead><tbody><tr><td>Open web index (infini-gram)</td><td>Exact phrases in an open collection of papers and web pages, up to about late 2022</td></tr><tr><td>PubMed Central, Europe PMC</td><td>Open biomedical papers</td></tr><tr><td>HAL, CORE</td><td>University and subject repositories</td></tr><tr><td>OpenAlex</td><td>Papers in all fields</td></tr><tr><td>arXiv, Crossref, Semantic Scholar, NASA ADS</td><td>Preprints, reference details and further papers. NASA ADS needs a key</td></tr><tr><td>Exa, Parallel</td><td>The live web</td></tr></tbody></table></div>
+<p>It opens pages under its own name and follows each site’s <code>robots.txt</code>. It never opens sites that forbid programs, such as ResearchGate and Academia.edu. For papers found there it looks for an open copy elsewhere, and lists the rest as links for you to check.</p>
+<h2 id="tests">Test results</h2>
+<p>These come from small tests made during development. They show what to expect, not how it will do in every field.</p>
+<div class="table"><table><thead><tr><th>Test</th><th>Result</th></tr></thead><tbody><tr><td>Passages copied from other papers into four real papers, all four checked at the same time</td><td>14 of 16 found</td></tr><tr><td>Labels on 38 examples, with Qwen3.5-9B</td><td>38 right</td></tr><tr><td>The same 38 examples, with a 4-bit Qwen3.5-4B and no GPU</td><td>37 right</td></tr></tbody></table></div>
+<p>The 38 examples are clear-cut, and some were used while the questions were being written, so real matches will be harder.</p>
+<h2 id="limits">Limits</h2>
+<ul><li>It cannot open subscription journals. A copied passage from a paywalled paper can be missed.</li><li>Rewording is much harder to find than copying, and more of it is missed.</li><li>Papers from 2023 onwards are found mainly through OpenAlex, CORE and the live web, which work best with the free keys.</li><li>The model can be wrong in both directions. Never act on a label without reading both texts.</li><li>Overlap is not misconduct. That is a decision for people who know the case.</li></ul>
+<div class="note"><p>Phrases and single sentences from the manuscript are sent to the services above. The report lists every one of them. For a confidential manuscript, turn off the live web search.</p></div>
+</main>
+<footer><div class="wrap"><p>PassageTrace is by Angshul Majumdar. The code is open under <a href="https://github.com/AngshulMajumdar/PassageTrace/blob/main/LICENSE">AGPL-3.0</a>.</p><p><a href="https://huggingface.co/spaces/Angshul/passagetrace">Web app</a> &nbsp; <a href="https://github.com/AngshulMajumdar/PassageTrace">Code</a> &nbsp; <a href="https://github.com/AngshulMajumdar/PassageTrace/issues">Report a problem</a> &nbsp; <a href="https://github.com/AngshulMajumdar/FGAO">FGAO, which steers the search</a></p></div></footer>
+<script src="site.js"></script>
+</body>
+</html>

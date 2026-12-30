@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PassageTrace: an open-source plagiarism checker</title>
+<meta name="description" content="Find the papers a manuscript shares text with, and see which matches matter. Free, open source, with a live search and a language model.">
+<meta property="og:title" content="PassageTrace: an open-source plagiarism checker">
+<meta property="og:description" content="Find the papers a manuscript shares text with, and see which matches matter. Free, open source, with a live search and a language model.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2314213d'/%3E%3Cpath d='M6 10h20M6 16h12' stroke='%23fff' stroke-width='3'/%3E%3Cpath d='M6 23h20' stroke='%23e2606c' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="top"><nav class="wrap nav" aria-label="Main"><a class="name" href="index.html">PassageTrace</a><a href="index.html" aria-current=page>Overview</a><a href="app.html">Web app</a><a href="api.html">Install and API</a><a href="how.html">How it works</a><a href="https://github.com/AngshulMajumdar/PassageTrace">GitHub</a></nav>
+<header class="wrap" style="padding-bottom:64px;padding-top:34px">
+<h1>Whose words are in this manuscript?</h1>
+<p class="lead">PassageTrace searches papers and the web for text that matches yours. Then a language model tells you which matches are ordinary phrasing, which are your own earlier writing, and which may be copied.</p>
+<div class="go"><a href="https://huggingface.co/spaces/Angshul/passagetrace">Check a paper in your browser</a><a href="api.html">Install it yourself</a></div>
+<div class="proof"><div class="sheet"><p><span class="mk std" role="button" tabindex="0" data-k="std" aria-pressed="false">Lichens absorb water and nutrients directly from the air, which makes them useful indicators of air quality in cities.</span> We surveyed sixty-four roofs over two summers. <span class="mk own" role="button" tabindex="0" data-k="own" aria-pressed="false">Each roof was divided into a ten by ten grid, and every cell was photographed at the same hour, so that shadow never hid a colony from one visit to the next.</span> Cover fell with traffic, though not in the way we expected. <span class="mk copied" role="button" tabindex="0" data-k="copied" aria-pressed="true">The sharpest losses were not beside the road itself but one street behind it, where slow traffic idles and the wind never clears the exhaust.</span> We return to this pattern in the last section.</p></div>
+<div class="margin" data-k="copied" aria-live="polite"><h2>Copied without credit</h2><p>The wording belongs to one paper, and that paper is not in the reference list.</p><blockquote>“The sharpest losses were not beside the road itself but one street behind it…”</blockquote><p class="src">Found in: One street back: where traffic harms lichens most. P. Okonjo, 2016</p></div></div>
+<p class="cap">Select an underlined passage. The text, papers and people in this example are invented. <a href="sample-report.html">See it as a full report</a></p>
+<template id="n-copied"><h2>Copied without credit</h2><p>The wording belongs to one paper, and that paper is not in the reference list.</p><blockquote>“The sharpest losses were not beside the road itself but one street behind it…”</blockquote><p class="src">Found in: One street back: where traffic harms lichens most. P. Okonjo, 2016</p></template>
+<template id="n-own"><h2>Same author’s earlier wording</h2><p>The source shares an author with this manuscript. It is reported separately, because many journals want reuse of your own text declared.</p><p class="src">Found in: A grid method for photographing roof lichens. M. Halloway, 2018</p></template>
+<template id="n-std"><h2>Standard wording</h2><p>Many authors write this sentence in much the same way, so it needs no attention.</p><p class="src">Found in: Air quality and city lichens: a short introduction. O. Lindqvist, 2009</p></template>
+</header></div>
+<main class="wrap">
+<div class="two"><section><h2>Use it in the browser</h2><p>The web app runs on Hugging Face. Upload a manuscript, wait about ten minutes, and read the report. Sign in with a free Hugging Face account to get the labels.</p><p><a href="https://huggingface.co/spaces/Angshul/passagetrace">Open the web app</a> or <a href="app.html">read the guide</a></p></section>
+<section><h2>Run it yourself</h2><p>The same checker comes as a Python package with a command line tool and a web API. It uses a language model on your own machine or on any server you choose.</p><pre><code>pip install "passagetrace[api] @ git+https://github.com/AngshulMajumdar/PassageTrace.git"</code></pre><p><a href="api.html">Installation and API</a></p></section></div>
+<h2>What you get</h2>
+<p>A report with three main figures and the evidence for each of them:</p>
+<div class="table"><table><thead><tr><th>Figure</th><th>What it means</th></tr></thead><tbody><tr><td><strong>Matching words</strong></td><td>The share of the manuscript’s words that also appear, in the same order, in a paper that was found. The language model never changes this figure.</td></tr><tr><td><span class="red">May be copied from others</span></td><td>Matches with wording specific to someone else’s paper, and matches the model was unsure about.</td></tr><tr><td><span class="ochre">Authors’ own earlier work, not cited</span></td><td>Text reused from the same authors’ papers that the reference list leaves out.</td></tr></tbody></table></div>
+<p>Every match is shown next to its source, so you can judge for yourself. The report also lists each search that was made and each paper that could not be opened.</p>
+<h2>What it is not</h2>
+<p>PassageTrace is not iThenticate, and the two percentages cannot be compared. It cannot open subscription journals. A low figure does not prove that a text is original, and a high one does not prove misconduct. <a href="how.html#limits">Read the limits</a> before you rely on it.</p>
+</main>
+<footer><div class="wrap"><p>PassageTrace is by Angshul Majumdar. The code is open under <a href="https://github.com/AngshulMajumdar/PassageTrace/blob/main/LICENSE">AGPL-3.0</a>.</p><p><a href="https://huggingface.co/spaces/Angshul/passagetrace">Web app</a> &nbsp; <a href="https://github.com/AngshulMajumdar/PassageTrace">Code</a> &nbsp; <a href="https://github.com/AngshulMajumdar/PassageTrace/issues">Report a problem</a> &nbsp; <a href="https://github.com/AngshulMajumdar/FGAO">FGAO, which steers the search</a></p></div></footer>
+<script src="site.js"></script>
+</body>
+</html>
