@@ -1,0 +1,230 @@
+[
+ {
+  "kind": "exact",
+  "label": 0,
+  "a": "A matrix A satisfies the restricted isometry property of order k if there exists a constant δk in (0, 1) such that (1 − δk)||x||² ≤ ||Ax||² ≤ (1 + δk)||x||² for all k-sparse vectors x.",
+  "b": ""
+ },
+ {
+  "kind": "exact",
+  "label": 0,
+  "a": "We use the Adam optimizer with a learning rate of 0.001 and a batch size of 32, and train for 100 epochs with early stopping on the validation loss.",
+  "b": ""
+ },
+ {
+  "kind": "exact",
+  "label": 0,
+  "a": "Data are presented as mean ± standard deviation. Differences between groups were assessed with Student's t-test, and p < 0.05 was considered statistically significant.",
+  "b": ""
+ },
+ {
+  "kind": "exact",
+  "label": 0,
+  "a": "The softmax function converts the output of the final layer into a probability distribution over the classes.",
+  "b": ""
+ },
+ {
+  "kind": "exact",
+  "label": 0,
+  "a": "Accuracy, precision, recall and F1-score were used to evaluate performance, where TP, TN, FP and FN denote true positives, true negatives, false positives and false negatives, respectively.",
+  "b": ""
+ },
+ {
+  "kind": "exact",
+  "label": 0,
+  "a": "Five-fold cross-validation was used, and the average over the five folds is reported.",
+  "b": ""
+ },
+ {
+  "kind": "exact",
+  "label": 0,
+  "a": "All experiments were implemented in PyTorch and run on a single NVIDIA GPU with 24 GB of memory.",
+  "b": ""
+ },
+ {
+  "kind": "exact",
+  "label": 0,
+  "a": "where the l1 norm of a vector is the sum of the absolute values of its entries and the l2 norm is the square root of the sum of their squares",
+  "b": ""
+ },
+ {
+  "kind": "exact",
+  "label": 0,
+  "a": "Let x be a sparse vector with at most k nonzero entries, and let A be an m by n measurement matrix with m much smaller than n.",
+  "b": ""
+ },
+ {
+  "kind": "exact",
+  "label": 0,
+  "a": "Batch normalization is applied after each convolutional layer, followed by a rectified linear unit activation function.",
+  "b": ""
+ },
+ {
+  "kind": "exact",
+  "label": 0,
+  "a": "Department of Electronics and Communication Engineering, Indian Institute of Technology, New Delhi, India",
+  "b": ""
+ },
+ {
+  "kind": "exact",
+  "label": 0,
+  "a": "The remainder of this paper is organized as follows. Section 2 reviews related work. Section 3 describes the proposed method. Section 4 presents the experimental results, and Section 5 concludes the paper.",
+  "b": ""
+ },
+ {
+  "kind": "exact",
+  "label": 0,
+  "a": "The dataset was randomly divided into training, validation and test sets with a ratio of 8:1:1.",
+  "b": ""
+ },
+ {
+  "kind": "exact",
+  "label": 0,
+  "a": "(Donoho, 2006; Candès and Tao, 2006; Tropp and Gilbert, 2007; Aharon et al., 2006; Ravishankar and Bresler, 2013)",
+  "b": ""
+ },
+ {
+  "kind": "exact",
+  "label": 0,
+  "a": "The peak signal-to-noise ratio is defined as PSNR = 10 log10(MAX^2 / MSE), where MAX is the maximum possible pixel value and MSE is the mean squared error between the two images.",
+  "b": ""
+ },
+ {
+  "kind": "exact",
+  "label": 0,
+  "a": "The authors would like to thank the anonymous reviewers for their valuable comments and suggestions, which helped improve the quality of this paper.",
+  "b": ""
+ },
+ {
+  "kind": "exact",
+  "label": 1,
+  "a": "Our interpretation is that the second peak reflects trapped charge released from the grain boundaries, since it vanishes in the annealed samples but returns after irradiation.",
+  "b": ""
+ },
+ {
+  "kind": "exact",
+  "label": 1,
+  "a": "The surprising part of this result is that the shallow network wins only when the training set is small, which suggests that the deeper model is memorising sensor placement rather than activity.",
+  "b": ""
+ },
+ {
+  "kind": "exact",
+  "label": 1,
+  "a": "Unlike earlier work, our scheme lets the relay decide when to stay silent, and this single change removes most of the interference that limited previous designs.",
+  "b": ""
+ },
+ {
+  "kind": "exact",
+  "label": 1,
+  "a": "We found that freezing the dictionary for the first ten iterations stops the two learned bases from collapsing onto each other, which is why the coupled updates begin only after the reconstruction error has flattened.",
+  "b": ""
+ },
+ {
+  "kind": "exact",
+  "label": 1,
+  "a": "We argue that the usual explanation is backwards: teachers do not slow down because classes are large, they are given large classes because they are known to cope.",
+  "b": ""
+ },
+ {
+  "kind": "exact",
+  "label": 1,
+  "a": "Patients who stopped the therapy early were not simply healthier; they lived closer to the clinic, and once distance is accounted for the apparent benefit disappears.",
+  "b": ""
+ },
+ {
+  "kind": "exact",
+  "label": 1,
+  "a": "Because appliances with motors draw a brief surge at start-up, we align windows on that surge instead of on the clock, and this raises the disaggregation accuracy for refrigerators by eleven points.",
+  "b": ""
+ },
+ {
+  "kind": "exact",
+  "label": 1,
+  "a": "Farmers in the lower delta told us that they had stopped trusting the gauge readings after the 2015 flood, so our model treats every reading from that station as missing rather than noisy.",
+  "b": ""
+ },
+ {
+  "kind": "reworded",
+  "label": 0,
+  "a": "Diabetes affects more than 400 million people worldwide, and foot ulcers are among its most costly complications. We examined whether weekly thermal imaging can predict ulcers.",
+  "b": "More than 400 million adults live with diabetes. Foot ulcers precede most amputations, and this study compares three dressings for healing time in a rural hospital."
+ },
+ {
+  "kind": "reworded",
+  "label": 0,
+  "a": "Federated learning trains a shared model without moving patient records out of hospitals. We study how unequal hospital sizes bias the global model.",
+  "b": "Federated learning lets hospitals cooperate without exchanging raw data. We add differential privacy to the weight updates and measure the loss in accuracy."
+ },
+ {
+  "kind": "reworded",
+  "label": 0,
+  "a": "Hyperspectral images are corrupted by Gaussian noise, stripes and dead lines. Our approach treats the stripes as a low-rank component and estimates it jointly with the clean image.",
+  "b": "Hyperspectral images often suffer from mixed noise, including Gaussian and stripe noise. We train a three-dimensional convolutional network on simulated noise to remove it."
+ },
+ {
+  "kind": "reworded",
+  "label": 0,
+  "a": "Transformers model long-range dependencies through self-attention, whose cost grows quadratically with sequence length. We replace attention with a wavelet mixer.",
+  "b": "Self-attention has quadratic cost in the sequence length. Linear attention methods avoid this by approximating the softmax kernel with random features."
+ },
+ {
+  "kind": "reworded",
+  "label": 0,
+  "a": "Speech emotion recognition is difficult because emotions are expressed differently across speakers and languages. We use speaker-adversarial training to remove identity cues.",
+  "b": "Recognising emotion in speech is challenging owing to speaker variability. We fuse acoustic features with transcribed text using a cross-modal attention network."
+ },
+ {
+  "kind": "reworded",
+  "label": 0,
+  "a": "Quantum computers may solve certain linear systems exponentially faster than classical ones, provided that the matrix is sparse and well conditioned.",
+  "b": "The HHL algorithm showed that quantum speedups for linear systems are possible. Reading out the full solution, however, requires many repetitions and can cancel the advantage."
+ },
+ {
+  "kind": "reworded",
+  "label": 0,
+  "a": "Non-intrusive load monitoring estimates the consumption of single appliances from one meter. We learn a separate dictionary for each appliance and couple them through a shared code.",
+  "b": "Non-intrusive load monitoring separates the total household load into appliance loads. Hidden Markov models have been the dominant approach, with each appliance represented by a small number of states."
+ },
+ {
+  "kind": "reworded",
+  "label": 0,
+  "a": "Compressed sensing recovers sparse signals from far fewer samples than the Nyquist rate requires. It has been widely applied to accelerate magnetic resonance imaging.",
+  "b": "Magnetic resonance imaging is slow because k-space must be sampled line by line. Compressed sensing shortens scans by exploiting the sparsity of images in a transform domain such as wavelets."
+ },
+ {
+  "kind": "reworded",
+  "label": 1,
+  "a": "Since the 2015 flood, growers in the lower delta no longer believe what the gauge reports. We accordingly regard all values from that station as absent instead of merely noisy.",
+  "b": "Farmers in the lower delta told us that they had stopped trusting the gauge readings after the 2015 flood, so our model treats every reading from that station as missing rather than noisy."
+ },
+ {
+  "kind": "reworded",
+  "label": 1,
+  "a": "The extra peak is, we believe, caused by charge that escapes from traps at grain boundaries. Annealing removes it, while irradiating the samples brings it back.",
+  "b": "Our interpretation is that the second peak reflects trapped charge released from the grain boundaries, since it vanishes in the annealed samples but returns after irradiation."
+ },
+ {
+  "kind": "reworded",
+  "label": 1,
+  "a": "Coupled updating is delayed until the reconstruction error levels off. Holding the dictionary fixed during the opening ten iterations prevents the pair of learned bases from converging to one another.",
+  "b": "We found that freezing the dictionary for the first ten iterations stops the two learned bases from collapsing onto each other, which is why the coupled updates begin only after the reconstruction error has flattened."
+ },
+ {
+  "kind": "reworded",
+  "label": 1,
+  "a": "Rather than synchronising the windows to the clock, we start each one at the start-up surge that motor-driven appliances produce. For refrigerators this lifts disaggregation accuracy by eleven percentage points.",
+  "b": "Because appliances with motors draw a brief surge at start-up, we align windows on that surge instead of on the clock, and this raises the disaggregation accuracy for refrigerators by eleven points."
+ },
+ {
+  "kind": "reworded",
+  "label": 1,
+  "a": "With few training examples the shallow model comes out ahead, and only then. This unexpected outcome hints that the deep network learns where the sensors sit instead of what the person is doing.",
+  "b": "The surprising part of this result is that the shallow network wins only when the training set is small, which suggests that the deeper model is memorising sensor placement rather than activity."
+ },
+ {
+  "kind": "reworded",
+  "label": 1,
+  "a": "Early drop-outs from the treatment turned out to live nearer the clinic. After correcting for travel distance, the advantage they seemed to have was gone, so better health does not explain it.",
+  "b": "Patients who stopped the therapy early were not simply healthier; they lived closer to the clinic, and once distance is accounted for the apparent benefit disappears."
+ }
+]

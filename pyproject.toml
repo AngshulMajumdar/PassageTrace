@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "passagetrace"
+version = "1.0.0"
+description = "Open-source plagiarism checker: an agent finds matching papers live, and a language model labels each match"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Angshul Majumdar" }]
+keywords = ["plagiarism", "similarity", "agentic-rag", "llm", "scholarly", "fgao"]
+dependencies = [
+  "fgao @ git+https://github.com/AngshulMajumdar/FGAO.git",
+  "requests", "lxml", "numpy", "rapidfuzz", "wordfreq", "pypdfium2", "python-docx", "fastembed", "model2vec",
+]
+
+[project.optional-dependencies]
+api = ["fastapi>=0.110", "uvicorn>=0.29", "python-multipart"]
+llm = ["torch>=2.6", "transformers>=5.2", "accelerate"]
+dev = ["pytest", "httpx"]
+
+[project.scripts]
+passagetrace = "passagetrace.cli:main"
+
+[project.urls]
+Demo = "https://huggingface.co/spaces/Angshul/passagetrace"
+
+[tool.setuptools]
+packages = ["passagetrace"]
+
+[tool.setuptools.package-data]
+passagetrace = ["judge_examples.json"]
