@@ -127,3 +127,7 @@ pytest
 ```
 
 The tests need no network and no model.
+
+## Licence
+
+[AGPL-3.0](LICENSE). You may use, change and share it. If you run a changed version as a service, you must offer its source code to the people who use it.

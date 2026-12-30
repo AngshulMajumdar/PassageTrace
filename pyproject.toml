@@ -8,6 +8,7 @@ version = "1.0.0"
 description = "Open-source plagiarism checker: an agent finds matching papers live, and a language model labels each match"
 readme = "README.md"
 requires-python = ">=3.10"
+license = { text = "AGPL-3.0-only" }
 authors = [{ name = "Angshul Majumdar" }]
 keywords = ["plagiarism", "similarity", "agentic-rag", "llm", "scholarly", "fgao"]
 dependencies = [
@@ -24,6 +25,7 @@ dev = ["pytest", "httpx"]
 passagetrace = "passagetrace.cli:main"
 
 [project.urls]
+Repository = "https://github.com/AngshulMajumdar/PassageTrace"
 Demo = "https://huggingface.co/spaces/Angshul/passagetrace"
 
 [tool.setuptools]
